@@ -9,3 +9,9 @@
 
 controllers:
     resource: routing.controllers
+e01_controllers:
+    resource:
+        path: ../src/E01Bundle/Controller/
+        namespace: App\E01Bundle\Controller
+    type: attribute
+    prefix: /e01

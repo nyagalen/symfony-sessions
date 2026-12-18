@@ -1,0 +1,15 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    {% if app.user %}
+        <p>Welcome, {{ app.user.name ?? app.user.userIdentifier }}!</p>
+        <form method="post" action="{{ path('e01_logout') }}">
+            <input type="hidden" name="_csrf_token" value="{{ csrf_token('logout') }}">
+            <button type="submit">Log out</button>
+        </form>
+    {% else %}
+        <p>Welcome! Please sign in or create an account.</p>
+        <a href="{{ path('e01_login') }}">Login</a>
+        <a href="{{ path('e01_register') }}">Register</a>
+    {% endif %}
+{% endblock %}
